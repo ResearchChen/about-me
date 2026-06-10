@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Experience — Yuening Chen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Quicksand:wght@300..700&family=Roboto+Slab:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<style>
+:root{
+  --cream:#FBF4E6;--cream2:#FDF8EC;--ink:#0E323B;--ink2:#103A45;
+  --teal:#3E7A8C;--tealdeep:#2C5E6C;--blue:#BCD6DD;--blue2:#D2E3E8;
+  --peach:#F0B97E;--peach2:#F6D2A6;--card:#FFFFFF;
+  --line:rgba(14,50,59,.14);--shadow:0 18px 44px rgba(14,50,59,.14);--shadowsm:0 8px 22px rgba(14,50,59,.09);
+  --title:'Anton',system-ui,sans-serif;
+  --body:'Roboto Slab',Georgia,serif;
+  --soft:'Quicksand',system-ui,sans-serif;
+  --ui:'Roboto',system-ui,sans-serif;
+  --serif:'Playfair Display',Georgia,serif;
+  --max:1140px;--headgap:32px;--secpad:72px;--gap:38px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);font-weight:300;color:var(--ink);background:var(--cream);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--title);font-weight:400;line-height:1.04;letter-spacing:.5px}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
+
+.skip{position:absolute;left:-999px;top:8px;z-index:400;background:var(--ink);color:var(--cream2);padding:10px 16px;border-radius:8px;font-family:var(--ui)}
+.skip:focus{left:12px}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--peach);z-index:300}
+
+.kick{font-family:var(--soft);display:inline-block;font-weight:700;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--teal)}
+.lead{font-family:var(--body);font-size:18px;color:#2c4c54;max-width:780px;margin-top:16px}
+
+/* ===== Decorations ===== */
+.deco,.star{position:absolute;pointer-events:none;z-index:1}
+.star{width:36px;height:36px;background:var(--ink);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);opacity:.85;animation:float 7s ease-in-out infinite}
+.star.sm{width:22px;height:22px;opacity:.55;animation-duration:9s}
+.star.s3{width:22px;height:22px;background:var(--teal);opacity:.5;animation-duration:9s}
+.star.s4{width:16px;height:16px;background:var(--peach);opacity:.6;animation-duration:11s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(8deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes floatspin{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(18deg)}}
+.geo-orbit{width:clamp(200px,26vw,340px);aspect-ratio:1}
+.geo-orbit::before,.geo-orbit::after{content:"";position:absolute;border-radius:50%}
+.geo-orbit::before{inset:0;border:2px dashed rgba(62,122,140,.30);animation:spin 40s linear infinite}
+.geo-orbit::after{inset:20%;border:2px solid rgba(240,185,126,.42);animation:spin 26s linear infinite reverse}
+.geo-crystal{width:clamp(80px,11vw,140px);aspect-ratio:1}
+.geo-crystal::before{content:"";position:absolute;inset:0;background:linear-gradient(150deg,rgba(188,214,221,.6),rgba(240,185,126,.5));clip-path:polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%);animation:floatspin 13s ease-in-out infinite}
+.geo-tri{width:clamp(70px,9vw,118px);aspect-ratio:1}
+.geo-tri::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(62,122,140,.34),rgba(62,122,140,.06));clip-path:polygon(50% 4%,96% 96%,4% 96%);animation:floatspin 17s ease-in-out infinite}
+.geo-ring{width:clamp(60px,8vw,108px);aspect-ratio:1}
+.geo-ring::before{content:"";position:absolute;inset:0;border:3px solid rgba(240,185,126,.4);border-radius:50%;animation:float 12s ease-in-out infinite}
+.geo-dots{width:clamp(96px,12vw,160px);height:clamp(96px,12vw,160px);background-image:radial-gradient(rgba(62,122,140,.34) 2px,transparent 2.4px);background-size:18px 18px;opacity:.55;animation:float 11s ease-in-out infinite}
+.geo-blob{width:clamp(110px,15vw,190px);aspect-ratio:1;background:linear-gradient(135deg,rgba(240,185,126,.42),rgba(188,214,221,.42));border-radius:42% 58% 63% 37%/45% 38% 62% 55%;filter:blur(1px);animation:blobmorph 18s ease-in-out infinite}
+@keyframes blobmorph{0%,100%{border-radius:42% 58% 63% 37%/45% 38% 62% 55%;transform:rotate(0) scale(1)}50%{border-radius:58% 42% 37% 63%/55% 62% 38% 45%;transform:rotate(22deg) scale(1.08)}}
+.geo-cross{width:clamp(26px,4vw,46px);aspect-ratio:1}
+.geo-cross::before{content:"";position:absolute;inset:0;background:var(--teal);clip-path:polygon(42% 0,58% 0,58% 42%,100% 42%,100% 58%,58% 58%,58% 100%,42% 100%,42% 58%,0 58%,0 42%,42% 42%);opacity:.4;animation:floatspin 10s ease-in-out infinite}
+.gridbg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.4;background-image:radial-gradient(rgba(14,50,59,.06) 1px,transparent 1.4px);background-size:30px 30px}
+
+/* Navigation */
+nav.bar{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;height:72px;padding:0 28px;background:rgba(251,244,230,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--ink);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:transform .25s}
+.logo:hover{transform:rotate(-8deg) scale(1.06)}
+.logo .lstar{width:20px;height:20px;background:var(--peach);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+.navmid{display:flex;gap:30px;font-family:var(--ui);font-weight:500;font-size:15px;text-transform:uppercase;letter-spacing:1px}
+.navmid a{position:relative;color:var(--ink2);padding:4px 0;transition:color .2s}
+.navmid a:hover,.navmid a.act{color:var(--teal)}
+.navmid a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--peach);transition:width .28s}
+.navmid a:hover::after,.navmid a.act::after{width:100%}
+.navtog{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:6px}
+.navtog span{display:block;width:26px;height:2px;background:var(--ink);transition:.25s}
+nav.bar.open .navtog span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+nav.bar.open .navtog span:nth-child(2){opacity:0}
+nav.bar.open .navtog span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* Page head */
+.phead{position:relative;overflow:hidden;padding:80px 0 48px;background:linear-gradient(125deg,var(--cream),var(--blue2),var(--cream),var(--peach2));background-size:300% 300%;animation:glow 22s ease infinite}
+@keyframes glow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.phead .wrap{position:relative;z-index:2}
+.phead .star.p1{top:46px;right:8%}.phead .star.sm.p2{bottom:30px;left:5%}
+.phead .star.s3.p3{top:60%;right:16%}
+.ptitle{font-family:var(--title);font-weight:400;letter-spacing:.6px;line-height:1.12;font-size:clamp(38px,6vw,68px);margin-top:14px}
+.ptitle em{font-style:normal;position:relative;display:inline-block}
+.ptitle em::after{content:"";position:absolute;left:-2px;right:-2px;bottom:.08em;height:.34em;background:var(--peach2);z-index:-1;border-radius:3px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.legend li{display:flex;align-items:center;gap:8px;font-family:var(--ui);font-size:13px;font-weight:500;color:var(--ink2);background:rgba(255,255,255,.6);border:1px solid var(--line);padding:6px 13px;border-radius:30px;backdrop-filter:blur(6px)}
+.legend .dot{width:11px;height:11px;border-radius:50%}
+.legend .dot.work{background:var(--ink)}.legend .dot.vol{background:var(--teal)}.legend .dot.research{background:var(--peach)}
+
+/* Timeline section */
+.tlsec{position:relative;overflow:hidden;padding:var(--secpad) 0 96px}
+.tlsec::before{content:"";position:absolute;inset:-25%;z-index:0;filter:blur(72px);opacity:.45;pointer-events:none;
+  background:radial-gradient(circle at 16% 14%,rgba(240,185,126,.5),transparent 38%),
+            radial-gradient(circle at 86% 30%,rgba(188,214,221,.5),transparent 40%),
+            radial-gradient(circle at 50% 62%,rgba(62,122,140,.4),transparent 38%),
+            radial-gradient(circle at 24% 90%,rgba(240,185,126,.4),transparent 36%);
+  animation:aurora 20s ease-in-out infinite}
+@keyframes aurora{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(5%,-4%) scale(1.16)}}
+.tlsec .wrap{position:relative;z-index:2}
+
+/* ===== Center timeline ===== */
+.timeline{position:relative;max-width:980px;margin:0 auto;padding:8px 0}
+.tl-axis{position:absolute;left:50%;top:32px;bottom:0;width:3px;transform:translateX(-50%);background:rgba(14,50,59,.12);border-radius:2px;overflow:hidden;z-index:1}
+.tl-fill{position:absolute;top:0;left:0;width:100%;height:0;background:linear-gradient(var(--peach),var(--teal));border-radius:2px;transition:height .1s linear}
+
+/* YEAR divider, centered on the axis */
+.tl-divider{position:relative;display:flex;justify-content:center;margin:0 0 44px;z-index:6}
+.tl-divider.gap{margin-top:18px}
+.tl-yearbox{font-family:var(--title);font-size:26px;letter-spacing:1.5px;color:var(--peach2);background:var(--ink);padding:11px 30px;border-radius:14px;box-shadow:var(--shadowsm);position:relative}
+.tl-yearbox::before,.tl-yearbox::after{content:"";position:absolute;top:50%;width:9px;height:9px;background:var(--peach);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);transform:translateY(-50%)}
+.tl-yearbox::before{left:-18px}.tl-yearbox::after{right:-18px}
+
+/* item is full width; the card is placed on one half by flex */
+.tl-item{position:relative;width:100%;display:flex;margin-bottom:42px}
+.tl-item.left{justify-content:flex-start}
+.tl-item.right{justify-content:flex-end}
+.tl-card{position:relative;width:calc(50% - var(--gap));background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:18px;transition:box-shadow .25s,transform .25s}
+.tl-item.left .tl-card{text-align:right}
+.tl-item.right .tl-card{text-align:left}
+.tl-card:hover{box-shadow:var(--shadowsm);transform:translateY(-3px)}
+.tl-item.open .tl-card{box-shadow:var(--shadow)}
+
+/* node pinned dead-centre on the axis (no connector bar) */
+.tl-node{position:absolute;left:50%;top:30px;width:22px;height:22px;border-radius:50%;background:var(--cream2);border:4px solid var(--teal);transform:translateX(-50%);z-index:5;box-shadow:0 0 0 5px var(--cream);transition:border-color .3s,background .3s}
+.tl-item.is-work .tl-node{border-color:var(--ink)}
+.tl-item.is-vol .tl-node{border-color:var(--teal)}
+.tl-item.is-research .tl-node{border-color:var(--peach)}
+.tl-item.open .tl-node{background:var(--peach);border-color:var(--peach);animation:nodepulse 2.2s infinite}
+@keyframes nodepulse{0%{box-shadow:0 0 0 5px var(--cream),0 0 0 0 rgba(240,185,126,.5)}70%{box-shadow:0 0 0 5px var(--cream),0 0 0 13px rgba(240,185,126,0)}100%{box-shadow:0 0 0 5px var(--cream),0 0 0 0 rgba(240,185,126,0)}}
+
+/* dashed connector card -> node */
+.tl-item::before{content:"";position:absolute;top:40px;width:calc(var(--gap) - 11px);border-top:2px dashed rgba(14,50,59,.28);z-index:2}
+.tl-item.left::before{right:calc(50% + 11px)}
+.tl-item.right::before{left:calc(50% + 11px)}
+
+.tl-head{display:flex;align-items:flex-start;gap:16px;width:100%;background:none;border:0;cursor:pointer;padding:22px 24px;font-family:inherit;text-align:inherit}
+.tl-item.left .tl-head{flex-direction:row-reverse}
+.tl-main{flex:1 1 auto;min-width:0}
+.tl-cat{display:inline-block;font-family:var(--soft);font-weight:700;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;padding:3px 11px;border-radius:20px;margin-bottom:13px}
+.tl-cat.work{background:var(--ink);color:var(--peach2)}
+.tl-cat.vol{background:var(--teal);color:#fff}
+.tl-cat.research{background:var(--peach);color:var(--ink)}
+.tl-role{font-family:var(--title);font-weight:400;font-size:22px;letter-spacing:.5px;line-height:1.14}
+.tl-org{display:block;font-family:var(--ui);font-weight:600;font-size:14px;color:var(--ink2);margin-top:6px;line-height:1.5em}
+.tl-dur{display:inline-flex;align-items:center;gap:6px;font-family:var(--soft);font-weight:700;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--ink);background:var(--blue2);padding:4px 11px;border-radius:20px;margin-top:12px}
+.tl-item.left .tl-dur{flex-direction:row-reverse}
+
+/* tags now live on the collapsed card, aligned with the card text */
+.tl-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.tl-item.left .tl-tags{justify-content:flex-end}
+.tl-item.right .tl-tags{justify-content:flex-start}
+.tl-tags li{font-family:var(--soft);font-size:12px;font-weight:600;color:var(--ink);background:var(--peach2);padding:4px 11px;border-radius:7px}
+
+.tl-chev{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:var(--cream);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--teal);transition:transform .3s,background .2s,color .2s}
+.tl-item.open .tl-chev{transform:rotate(45deg);background:var(--peach);color:var(--ink)}
+.tl-panel{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.5,0,.2,1)}
+.tl-inner{padding:0 24px 26px;text-align:left}
+.tl-bullets{display:flex;flex-direction:column;gap:11px}
+.tl-bullets li{position:relative;padding-left:26px;font-family:var(--body);font-size:14.5px;color:#2c4c54;line-height:1.65}
+.tl-bullets li::before{content:"";position:absolute;left:0;top:.58em;width:12px;height:12px;background:var(--peach);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+
+/* reveal */
+[data-rv]{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.tl-item.left[data-rv]{transform:translateX(-30px)}
+.tl-item.right[data-rv]{transform:translateX(30px)}
+[data-rv].in{opacity:1;transform:none}
+
+/* Footer */
+footer.foot{position:relative;overflow:hidden;border-top:1px solid var(--line);padding:30px 28px;background:var(--cream2)}
+.footrow{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;position:relative;z-index:1}
+.footname{font-family:var(--title);font-weight:400;font-size:26px;letter-spacing:1px;color:var(--ink)}
+.social{display:flex;gap:12px}
+.social a{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--ink2);transition:transform .2s,background .2s,color .2s,border-color .2s}
+.social a:hover{transform:translateY(-4px) rotate(-6deg);background:var(--ink);color:var(--peach);border-color:var(--ink)}
+
+/* ===== Responsive: single left rail ===== */
+@media(max-width:820px){
+  .timeline{max-width:600px}
+  .tl-axis{left:18px;transform:none}
+  .tl-divider{justify-content:flex-start}
+  .tl-yearbox{margin-left:-4px}.tl-yearbox::before{display:none}
+  .tl-item,.tl-item.left,.tl-item.right{justify-content:flex-start}
+  .tl-card,.tl-item.left .tl-card,.tl-item.right .tl-card{width:100%;margin-left:56px;text-align:left}
+  .tl-node{left:18px}
+  .tl-item::before,.tl-item.left::before,.tl-item.right::before{left:29px;right:auto;width:27px}
+  .tl-item.left .tl-head{flex-direction:row}
+  .tl-item.left .tl-dur{flex-direction:row}
+  .tl-item.left .tl-tags,.tl-item.right .tl-tags{justify-content:flex-start}
+  .tl-item.left[data-rv],.tl-item.right[data-rv]{transform:translateX(-24px)}
+}
+@media(max-width:680px){
+  .navtog{display:flex}
+  .navmid{position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--cream2);border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .3s}
+  nav.bar.open .navmid{max-height:340px}
+  .navmid a{display:block;padding:15px 28px;border-bottom:1px solid var(--line)}.navmid a::after{display:none}
+  .tl-head{padding:20px 18px;gap:12px}
+  .tl-inner{padding:0 18px 22px}
+  .footrow{flex-direction:column;align-items:flex-start;gap:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  [data-rv]{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="gridbg" aria-hidden="true"></div>
+
+<nav class="bar" id="nav">
+  <a class="logo" href="index.html" aria-label="Home"><span class="lstar"></span></a>
+  <button class="navtog" id="navtog" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul class="navmid">
+    <li><a href="index.html">Home</a></li>
+    <li><a class="act" href="experience.html" aria-current="page">Experience</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<main id="main">
+
+<header class="phead">
+  <span class="star p1" aria-hidden="true"></span>
+  <span class="star sm p2" aria-hidden="true"></span>
+  <span class="star s3 p3" aria-hidden="true"></span>
+  <span class="deco geo-ring" style="top:24%;left:3%;opacity:.5" aria-hidden="true"></span>
+  <span class="deco geo-cross" style="top:30%;right:30%" aria-hidden="true"></span>
+  <div class="wrap">
+    <div data-rv>
+      <h1 class="ptitle">The <em>Road</em> So Far</h1>
+      <p class="lead">Each past role refined my process of building projects from the ground up. I focus on deep research, creative
+      translation, and finding the best format to visualize complex ideas for diverse audiences. Tap any node below to read
+      the full narrative.</p>
+      <ul class="legend" data-rv>
+        <li><span class="dot work"></span>Professional</li>
+        <li><span class="dot vol"></span>Volunteer</li>
+        <li><span class="dot research"></span>Research</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<section class="tlsec" id="timeline">
+  <span class="deco geo-orbit" style="top:4%;right:-8%;opacity:.5" aria-hidden="true"></span>
+  <span class="deco geo-crystal" style="top:30%;left:1%;opacity:.7" aria-hidden="true"></span>
+  <span class="deco geo-blob" style="top:52%;right:-4%;opacity:.55" aria-hidden="true"></span>
+  <span class="deco geo-tri" style="top:70%;left:2%;opacity:.6" aria-hidden="true"></span>
+  <span class="deco geo-dots" style="bottom:8%;right:5%" aria-hidden="true"></span>
+  <span class="deco geo-ring" style="top:14%;left:8%;opacity:.5" aria-hidden="true"></span>
+  <span class="star sm" style="top:12%;left:6%;opacity:.22" aria-hidden="true"></span>
+  <span class="star s3" style="top:44%;right:7%;opacity:.3" aria-hidden="true"></span>
+  <span class="star s4" style="top:84%;left:9%" aria-hidden="true"></span>
+  <span class="deco geo-cross" style="top:60%;right:11%" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="timeline">
+      <span class="tl-axis" aria-hidden="true"><span class="tl-fill" id="tlFill"></span></span>
+
+      <!-- ===== YEAR 2026 ===== -->
+      <div class="tl-divider" data-rv><span class="tl-yearbox">2026</span></div>
+      <div class="tl-item right is-work" data-rv>
+        <span class="tl-node" aria-hidden="true"></span>
+        <div class="tl-card">
+          <button class="tl-head" aria-expanded="false">
+            <span class="tl-main">
+              <span class="tl-cat work">Professional</span>
+              <h2 class="tl-role">Digital Development Assistant</h2>
+              <span class="tl-org">University of Toronto Mississauga</span>
+              <span class="tl-dur"><i class="fa-regular fa-clock"></i> 4 mo · ongoing</span>
+              <ul class="tl-tags"><li>Digital Illustration</li><li>Web Development</li><li>Visualization</li><li>Video Production</li><li>Content Creation</li></ul>
+            </span>
+            <span class="tl-chev" aria-hidden="true">+</span>
+          </button>
+          <div class="tl-panel"><div class="tl-inner">
+            <ul class="tl-bullets">
+              <li>Led all multimedia and visualization production for “Learning Through the Landscape”, an open-access digital field
+                guide for the University of Toronto Mississauga campus, from video production to website and signage design,
+                translating the campus landscape into an accessible educational tool.</li>
+              
+              <li>Produced and edited the introduction video from concept to final cut, curated archival documents and field imagery
+                into anchor frames, sequenced cuts and dissolves to control pacing, and optimized the output for delivery across web
+                and on-site channels.</li>
+              
+              <li>Designed graphic elements, on-site signage, and the interactive web dashboard, standardized taglines and layout
+                across sections to give the guide a consistent visual language and a cohesive user experience, and built every
+                component to meet AODA accessibility standards for digital media.</li>
+              
+              <li>Liaised with supervisors, department leaders, and Indigenous knowledge holders on story development and content
+                approval, maintained a shared repository of digital media assets and production records, and aligned the guide with
+                the Wecheehetowin Calls to Action in support of the institution’s equity and inclusion commitments.</li>
+
+            </ul>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- ===== YEAR 2025 ===== -->
+      <div class="tl-divider gap" data-rv><span class="tl-yearbox">2025</span></div>
+
+      <!-- Student Technician -->
+      <div class="tl-item left is-work" data-rv>
+        <span class="tl-node" aria-hidden="true"></span>
+        <div class="tl-card">
+          <button class="tl-head" aria-expanded="false">
+            <span class="tl-main">
+              <span class="tl-cat work">Professional</span>
+              <h2 class="tl-role">Student Technician</h2>
+              <span class="tl-org">Digital Exploration Lab @<br>University of Toronto Mississauga Library</br></span>
+              <span class="tl-dur"><i class="fa-regular fa-clock"></i> 1 yr</span>
+              <ul class="tl-tags"><li>3D Printing</li><li>Drupal</li><li>Web Migration</li><li>User Experience</li><li>Technical Support</li></ul>
+            </span>
+            <span class="tl-chev" aria-hidden="true">+</span>
+          </button>
+          <div class="tl-panel"><div class="tl-inner">
+            <ul class="tl-bullets">
+              <li>Served as first point of contact for users, assessed their technical level and needs, provided guidance within the
+                defined service scope and in plain language matched to that level, and directed out-of-scope requests to the
+                appropriate resources.</li>
+              
+              <li>Managed web content migration from Drupal 7 to Drupal 11 across 15+ pages, edited the source code to preserve
+                formatting integrity and accessibility standards, established information architecture through heading hierarchies and
+                content grouping, removed redundant pages, and standardized terminology and visual presentation across sites to
+                strengthen content discoverability and user navigation.</li>
+              
+              <li>Designed the wayfinding signage to guide visitors to the virtual reality equipment inside the makerspace. The
+                "Explore, Create, Immerse" wordmark, featuring inclusive figures and warm colours, ensures that visitors can locate
+                the equipment at a glance and feel welcome. The design was cut from vinyl using a Cricut machine and mounted on the
+                wall.</li>
+              
+              <li>Diagnosed and resolved software and hardware malfunctions including 3D printer failures (filament jams, bed leveling
+                errors, extrusion blockages) and equipment connection issues, documented solutions with clear instructions for
+                future reference, and escalated unresolved cases to the appropriate technical staffs on time.</li>
+              
+              <li>Developed a shared Excel workbook with real-time status updates to monitor 10+ concurrent print jobs across team
+                members, coordinated equipment reservations and technical support for workshop sessions, and maintained documentation
+                for resource allocation and cross-team coordination.</li>
+              
+              <li>Examined reservation data and printer records to pinpoint booking system issues such as time-selection interface
+                errors and information gaps between user requests and the technician view, documented findings with recommendations,
+                and reported them to the responsible personnel for follow-up.</li>
+            </ul>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- Teaching Assistant -->
+      <div class="tl-item right is-work" data-rv>
+        <span class="tl-node" aria-hidden="true"></span>
+        <div class="tl-card">
+          <button class="tl-head" aria-expanded="false">
+            <span class="tl-main">
+              <span class="tl-cat work">Professional</span>
+              <h2 class="tl-role">Teaching Assistant</h2>
+              <span class="tl-org">University of Toronto Mississauga <br>Supervisor: Rasmus Rosenberg Larsen</br>Courses: <a href="https://utm.calendar.utoronto.ca/course/fsc220h5" target="_blank" rel="noopener noreferrer" style="color:#F0B97E">FSC220H5,</a> <a href="https://utm.calendar.utoronto.ca/course/fsc239y5" target="_blank" rel="noopener noreferrer" style="color:#F0B97E">FSC239Y5</a></span>
+              <span class="tl-dur"><i class="fa-regular fa-clock"></i> 8 mo</span>
+              <ul class="tl-tags"><li>Confidential Records Management</li><li>Instructional Design</li><li>Technical Assessment</li><li>Learning Management System (LMS)</li></ul>
+            </span>
+            <span class="tl-chev" aria-hidden="true">+</span>
+          </button>
+          <div class="tl-panel"><div class="tl-inner">
+            <ul class="tl-bullets">
+              <li>Maintained confidential grade records for 200+ students in the learning management system, processed accommodation
+                requests and assignment submissions within established deadlines, and kept a clear audit trail of all record changes
+                in line with institutional privacy protocols.</li>
+              
+              <li>Responded to student inquiries regarding assignment expectations and course requirements, assessed each request to
+                determine the appropriate response within the defined scope, and escalated non-standard cases to the course instructor
+                for resolution.</li>
+              
+              <li>Developed instructional handouts on academic writing and citation standards, compiled reference-format guidelines
+                across multiple styles, documented common in-text citation errors with corrective examples, and distributed the
+                resources to support assignment preparation.</li>
+              
+              <li>Created 150+ multiple-choice questions for course assessments, evaluated student assignments for conceptual accuracy
+                and technical precision, verified citation format and source integration, and provided detailed feedback on each
+                submission.</li>
+            </ul>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- Student Advisory Committee -->
+      <div class="tl-item left is-vol" data-rv>
+        <span class="tl-node" aria-hidden="true"></span>
+        <div class="tl-card">
+          <button class="tl-head" aria-expanded="false">
+            <span class="tl-main">
+              <span class="tl-cat vol">Volunteer</span>
+              <h2 class="tl-role">Student Advisory Committee Member</h2>
+              <span class="tl-org">Inlight Student Mental Health Research @<br>University of Toronto</br></span>
+              <span class="tl-dur"><i class="fa-regular fa-clock"></i> 8 mo</span>
+              <ul class="tl-tags"><li>Qualitative Research</li><li>Cross-Functional Collaboration</li><li>Stakeholder Engagement</li><li>Event Coordination</li></ul>
+            </span>
+            <span class="tl-chev" aria-hidden="true">+</span>
+          </button>
+          <div class="tl-panel"><div class="tl-inner">
+            <ul class="tl-bullets">
+              <li>Facilitated a symposium workshop session where students from varied cultural and lived-experience backgrounds
+                identified campus mental health factors across four priority areas, circulated between discussion tables to clarify
+                instructions and keep groups on track, and navigated competing viewpoints with care to build a supportive space where
+                attendees moved toward common ground.</li>
+              
+              <li>Collaborated with committee members from different disciplines to review the institutional EDI plan, identified gaps
+                in accountability structures and implementation metrics through joint deliberation, flagged language that risked
+                tokenistic representation, and revised wording toward asset-based inclusion that recognizes the value of
+                diverse perspectives.</li>
+              
+              <li>Reviewed the committee website’s content and structure, flagged missing source citations, broken links, and inactive
+                navigation, recommended plain-language replacements for technical jargon, and wrote donor-focused paragraphs that
+                turned complex data into accessible messaging for diverse audiences.</li>
+            </ul>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- Thesis -->
+      <div class="tl-item right is-research" data-rv>
+        <span class="tl-node" aria-hidden="true"></span>
+        <div class="tl-card">
+          <button class="tl-head" aria-expanded="false">
+            <span class="tl-main">
+              <span class="tl-cat research">Research</span>
+              <h2 class="tl-role">Researcher (Master's Thesis)</h2>
+              <span class="tl-org">University of Toronto Mississauga <br>Supervisors: Alicia Hawkins, Edward Banning</br></span>
+              <span class="tl-dur"><i class="fa-regular fa-clock"></i> 1 yr</span>
+              <ul class="tl-tags"><li>Quantitative Research</li><li>Subsurface Surveying</li><li>Policy Analysis</li><li>Spatial Analysis</li><li>Monte Carlo Simulation</li><li>Percolation</li><li>Adaptive Sampling</li></ul>
+            </span>
+            <span class="tl-chev" aria-hidden="true">+</span>
+          </button>
+          <div class="tl-panel"><div class="tl-inner">
+            <ul class="tl-bullets">
+              <li>Examined the effectiveness of Standards and Guidelines for Consultant Archaeologists (2011) in Ontario by designing
+                computer simulations in GRASS GIS using Python to test whether provincial-mandated shovel-test protocols can
+                distinguish coherent archaeological sites from random artifact scatters when the contrast between site artifact
+                densities and background artifact densities decreases across areas.</li>
+
+              <li>Processed actual field excavation data from Stage 2 to 4 archaeological assessments in ArcGIS Pro, including
+                coordinate transformations and polygon-to-raster conversion, compared site detection patterns documented in formal
+                excavation reports against simulation outputs to validate model predictions.</li>
+
+              <li>Identified four failure modes where current provincial protocols produce unreliable site identifications, including
+                conditions where adaptive sampling procedures enforced random artifact scatters as coherent archaeological sites, and
+                developed evidence-based recommendations for context-sensitive adjustments to survey methods that improve detection
+                accuracy across variable field conditions.</li>
+            </ul>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- ===== YEAR 2024 ===== -->
+      <div class="tl-divider gap" data-rv><span class="tl-yearbox">2024</span></div>
+
+      <!-- Powwow Volunteer -->
+      <div class="tl-item left is-vol" data-rv>
+        <span class="tl-node" aria-hidden="true"></span>
+        <div class="tl-card">
+          <button class="tl-head" aria-expanded="false">
+            <span class="tl-main">
+              <span class="tl-cat vol">Volunteer</span>
+              <h2 class="tl-role">Powwow Volunteer</h2>
+              <span class="tl-org">Office of Indigenous Initiatives @<br>University of Toronto Mississauga</br> Event: All-Nations Powwow </span>
+              <span class="tl-dur"><i class="fa-regular fa-clock"></i> 1-day event</span>
+              <ul class="tl-tags"><li>Cultural Awareness</li><li>Vendor Support</li><li>Visitor Relations</li><li>Relationship Building</li></ul>
+            </span>
+            <span class="tl-chev" aria-hidden="true">+</span>
+          </button>
+          <div class="tl-panel"><div class="tl-inner">
+            <ul class="tl-bullets">
+              <li>Completed Powwow etiquette training to engage respectfully with Indigenous communities, learned protocols for
+                appropriate conduct during ceremonies and celebrations, and developed awareness of cultural practices to ensure
+                interactions honored traditions and demonstrated genuine respect for Indigenous heritage.</li>
+
+              <li>Welcomed visitors and responded to information requests with cultural awareness, assisted vendors with event needs,
+                and supported event operations during 4.5-hour shift as part of broader reconciliation efforts between Indigenous and
+                non-Indigenous communities on campus.</li>
+            </ul>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- Field Technician -->
+      <div class="tl-item right is-work" data-rv>
+        <span class="tl-node" aria-hidden="true"></span>
+        <div class="tl-card">
+          <button class="tl-head" aria-expanded="false">
+            <span class="tl-main">
+              <span class="tl-cat work">Professional</span>
+              <h2 class="tl-role">Field Technician</h2>
+              <span class="tl-org">Archaeological Services Inc.</span>
+              <span class="tl-dur"><i class="fa-regular fa-clock"></i> 5 mo</span>
+              <ul class="tl-tags"><li>Artifact Classification</li><li>Physical Endurance</li><li>Equipment Handling</li><li>Field Crew Collaboration</li><li>Indigenous Collaboration</li><li>Record Validation</li></ul>
+            </span>
+            <span class="tl-chev" aria-hidden="true">+</span>
+          </button>
+          <div class="tl-panel"><div class="tl-inner">
+            <ul class="tl-bullets">
+              <li>Classified excavated artifacts on-site based on morphological characteristics during Stage 2 to 4 archaeological
+                assessments, consulted field directors and reference materials to confirm assessments, and recorded information with
+                categorical codes on standardized field forms following provincial protocols.</li>
+              
+              <li>Recorded unit assignments, personnel involved, and artifact counts at each stage from field excavation to laboratory
+                admission, validating handling records at each transfer point to ensure documentation remained complete, traceable,
+                and accessible for personnel not present during original excavation.</li>
+              
+              <li>Performed physical fieldwork across outdoor conditions for extended periods, including transporting screens and
+                excavation equipment (>40 lbs), processing materials in variable weather, and maintaining a consistent work pace
+                within field crew operations to support permit-driven project timelines.</li>
+              
+              <li>Collaborated with Indigenous monitors throughout field operations, addressed inquiries on excavation procedures,
+                provided explanations when clarification was requested, and implemented monitor directives to ensure handling
+                practices honored both the Indigenous perspectives and the consultation requirements built into provincial
+                archaeological frameworks.</li>
+            </ul>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- Forensic Research Intern -->
+      <div class="tl-item left is-work" data-rv>
+        <span class="tl-node" aria-hidden="true"></span>
+        <div class="tl-card">
+          <button class="tl-head" aria-expanded="false">
+            <span class="tl-main">
+              <span class="tl-cat work">Professional</span>
+              <h2 class="tl-role">Forensic Research Intern</h2>
+              <span class="tl-org">ai2-3D Forensics <br>Supervisor: Eugene Liscio</br></span>
+              <span class="tl-dur"><i class="fa-regular fa-clock"></i> 8 mo</span>
+              <ul class="tl-tags"><li>3D Reconstruction</li><li>Photogrammetry</li><li>Laser Scanning</li><li>Body-worn Cameras</li><li>Point Clouds</li><li>Digital Forensics</li><li>Forensic Measurement Validation</li></ul>
+            </span>
+            <span class="tl-chev" aria-hidden="true">+</span>
+          </button>
+          <div class="tl-panel"><div class="tl-inner">
+            <ul class="tl-bullets">
+              <li>Created 3D reconstructions from 30+ video recordings using photogrammetry software (3DF Zephyr) for empirical
+                validation research, and maintained rigorous documentation protocols including device serial numbers, firmware
+                versions, and recording parameters to enable replication and verification, as well as to maintain an unbroken chain of
+                evidence across all records.</li>
+              
+              <li>Validated measurement accuracy by comparing reconstruction outputs against laser scanner reference data (Faro Focus
+                S350), identified technical factors contributing to discrepancies, and documented the impact of environmental
+                conditions and software settings on reconstruction outcomes.</li>
+              
+              <li>Completed training in digital documentation technologies including photogrammetry software (3DF Zephyr) for 3D
+                object reconstruction and laser scanning software (Faro Scene) for spatial data registration.</li>
+              <li><a href="https://doi.org/10.1111/1556-4029.70283" target="_blank" rel="noopener noreferrer" style="color:#F0B97E"><strong>Read the full publication.</strong></a></li>
+            </ul>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- Archaeological Collections Assistant -->
+      <div class="tl-item right is-work" data-rv>
+        <span class="tl-node" aria-hidden="true"></span>
+        <div class="tl-card">
+          <button class="tl-head" aria-expanded="false">
+            <span class="tl-main">
+              <span class="tl-cat work">Professional</span>
+              <h2 class="tl-role">Archaeological Collections Assistant</h2>
+              <span class="tl-org">University of Toronto Mississauga <br>Supervisor: Alicia Hawkins</br></span>
+              <span class="tl-dur"><i class="fa-regular fa-clock"></i> 1 yr</span>
+              <ul class="tl-tags"><li>Optical Character Recognition Digitization</li><li>Database Management</li><li>Quality Assurance</li><li>Curation</li><li>Data Triangulation</li><li>Artifact Processing</li></ul>
+            </span>
+            <span class="tl-chev" aria-hidden="true">+</span>
+          </button>
+          <div class="tl-panel"><div class="tl-inner">
+            <ul class="tl-bullets">
+              <li>Digitized 85 pages of archival catalogue sheets from the 1980s by converting scanned PDF documents into Excel tables
+                using optical character recognition software, reviewed extracted records against original scanned documents, and
+                resolved conversion errors and field misalignments before consolidation.</li>
+              
+              <li>Consolidated records from individual Excel sheets into master spreadsheet using Excel Power Query for automated data
+                merging, then imported finalized dataset into Microsoft Access for centralized catalogue management with hierarchical
+                taxonomies.</li>
+              
+              <li>Performed data triangulation on 5,000+ catalogue entries by cross-referencing digital records against field notes,
+                excavation maps, and physical artifacts, identified classification errors and provenience data inconsistencies through
+                systematic quality assurance review, and integrated an additional 1,500+ undocumented artifacts following established
+                cataloguing protocols.</li>
+              
+              <li>Processed diverse archaeological material types including ceramics, lithic artifacts, faunal remains, organic
+                samples, and mineral specimens, adapting handling techniques based on material properties and rehousing artifacts with
+                appropriate padding and labelling to ensure stable environmental conditions for long-term storage.</li>
+            </ul>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- Research Assistant -->
+      <div class="tl-item left is-research" data-rv>
+        <span class="tl-node" aria-hidden="true"></span>
+        <div class="tl-card">
+          <button class="tl-head" aria-expanded="false">
+            <span class="tl-main">
+              <span class="tl-cat research">Research</span>
+              <h2 class="tl-role">Research Assistant</h2>
+              <span class="tl-org">Research Opportunity Program @ <br>University of Toronto Mississauga</br>Supervisor: Alicia Hawkins</span>
+              <span class="tl-dur"><i class="fa-regular fa-clock"></i> 4 mo</span>
+              <ul class="tl-tags"><li>Zooarchaeology</li><li>Statistical Analysis</li><li>Quantitative Research</li><li>Osteometric Measurements</li><li>Photographic Documentation</li></ul>
+            </span>
+            <span class="tl-chev" aria-hidden="true">+</span>
+          </button>
+          <div class="tl-panel"><div class="tl-inner">
+            <ul class="tl-bullets">
+              <li>Measured 52 archaeological yellow perch bone specimens from Huron-Wendat sites using digital calipers to determine
+                fish body size from skeletal remains, and identified perch skeletal elements from other species through comparative
+                morphological analysis with reference collection specimens.</li>
+              
+              <li>Documented measurement protocols through photography by capturing images of specimen positioning, caliper placement,
+                and anatomical landmarks on grid paper, and created standardized visual records that enable consistent technique
+                replication across different researchers.</li>
+              
+              <li>Assessed measurement reliability and reproducibility by calculating standard deviation for repeated measurements,
+                conducted statistical tests to evaluate whether different observers produce consistent results, and established
+                quality assurance procedures for zooarchaeological data collection.</li>
+            </ul>
+          </div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <span class="star sm" style="top:30%;right:18%;opacity:.18" aria-hidden="true"></span>
+  <div class="footrow">
+    <div class="footname">Yuening Chen</div>
+    <ul class="social">
+      <li><a href="https://www.linkedin.com/in/yuening-c-80100529b" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
+      <li><a href="https://www.instagram.com/yst._e/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
+      <li><a href="mailto:yuening0719@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var rv=document.querySelectorAll('[data-rv]');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+    rv.forEach(function(el){io.observe(el);});
+  } else { rv.forEach(function(el){el.classList.add('in');}); }
+
+  function setOpen(item,open){
+    var panel=item.querySelector('.tl-panel'),btn=item.querySelector('.tl-head');
+    item.classList.toggle('open',open);
+    if(btn) btn.setAttribute('aria-expanded',open);
+    panel.style.maxHeight=open?panel.scrollHeight+'px':0;
+  }
+  document.querySelectorAll('.tl-head').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var item=btn.closest('.tl-item');
+      setOpen(item,!item.classList.contains('open'));
+    });
+  });
+  window.addEventListener('resize',function(){
+    document.querySelectorAll('.tl-item.open').forEach(function(item){
+      var panel=item.querySelector('.tl-panel');
+      panel.style.maxHeight=panel.scrollHeight+'px';
+    });
+  });
+
+  /* progress fill*/
+  var tl=document.querySelector('.timeline'),fill=document.getElementById('tlFill');
+  function updateFill(){
+    if(!tl||!fill)return;
+    var rect=tl.getBoundingClientRect();
+    var tlTop=rect.top+window.pageYOffset, tlH=rect.height, vh=window.innerHeight;
+    var scrolled=window.pageYOffset, maxScroll=document.documentElement.scrollHeight-vh;
+    var ref=scrolled+vh*0.55;
+    var pct=(ref-tlTop)/tlH;
+    if(maxScroll-scrolled<4) pct=1;
+    pct=Math.max(0,Math.min(1,pct));
+    fill.style.height=(pct*100)+'%';
+  }
+
+  var prog=document.getElementById('progress'),px=document.querySelectorAll('.star');
+  window.addEventListener('scroll',function(){
+    var st=window.pageYOffset,h=document.documentElement.scrollHeight-window.innerHeight;
+    if(prog)prog.style.width=(h>0?(st/h*100):0)+'%';
+    px.forEach(function(s,i){s.style.transform='translateY('+(st*(.04+(i%4)*.02))+'px)';});
+    updateFill();
+  },{passive:true});
+  updateFill();
+
+  var nav=document.getElementById('nav'),nt=document.getElementById('navtog');
+  if(nav&&nt){
+    nt.addEventListener('click',function(){var o=nav.classList.toggle('open');nt.setAttribute('aria-expanded',o);});
+    nav.querySelectorAll('.navmid a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');nt.setAttribute('aria-expanded',false);});});
+  }
+})();
+</script>
+</body>
+</html>
